@@ -1,0 +1,54 @@
+# Defaults sized for one 16 GB GPU (for example a free-tier T4).
+data:
+  det_train: data/VisDrone2019-DET-train
+  det_val: data/VisDrone2019-DET-val
+
+model:
+  architecture: resnet50_fpn_v2     # or mobilenet_v3_fpn (faster, weaker)
+  pretrained: true                  # COCO weights from torchvision
+  anchor_sizes: [8, 16, 32, 64, 128]  # torchvision default is 32..512
+  input_size: 960
+  max_size: 1600
+  trainable_backbone_layers: 3
+  rpn_pre_nms_top_n: 2000
+  rpn_post_nms_top_n: 1500
+  roi_batch_size: 512
+  detections_per_image: 500
+  score_threshold: 0.001            # keep low: AP needs the full ranking
+
+train:
+  output_dir: outputs/detector
+  device: auto
+  seed: 42
+  epochs: 12
+  batch_size: 4
+  accumulate: 2                     # effective batch of 8
+  lr: 0.005
+  weight_decay: 0.0005
+  warmup_steps: 500
+  clip_grad_norm: 10.0
+  freeze_bn: true
+  amp: true
+  workers: 2
+  log_every: 50
+  tile_size: 640                    # tile side in source pixels (before scale jitter)
+  scale_range: [0.6, 1.0]           # tile -> network pixels is input_size/tile_size times this
+  tiles_per_image: 1
+  limit_images: null                # set a small number for a smoke test
+  dev_fraction: 0.08                # held out of DET train to select best.pt; 0 disables
+  split_seed: 42                    # keep fixed so all runs share the same dev images
+  val_interval: 2                   # validate every N epochs (and after the last)
+  val_max_images: 200               # evenly spaced subset of the dev split
+
+inference:
+  amp: true
+  full_frame: true
+  full_short_side: 1080
+  full_long_side: 1920
+  sliced: true
+  tile_size: 640
+  tile_overlap: 0.2
+  tile_upscale: 1.5                 # 640 px tiles are fed to the network at 960 px
+  tile_batch_size: 4
+  nms_iou: 0.55
+  max_detections: 500

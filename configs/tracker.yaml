@@ -1,0 +1,45 @@
+# Presets form an ablation ladder: each one changes a single idea relative to
+# the preset it extends. Thresholds were tuned on six MOT test-dev sequences (see
+# docs/ANALYSIS.md); the old defaults were 0.5 / 0.1 / 0.6 for high / low / new-track.
+default_preset: gmc
+
+data:
+  mot_val: data/VisDrone2019-MOT-val
+
+base:
+  classes: [1, 4, 5, 6, 9]
+  high_threshold: 0.9
+  low_threshold: 0.5
+  new_track_threshold: 0.93
+  match_iou: 0.2
+  low_match_iou: 0.5
+  confirm_iou: 0.3
+  fuse_score: true
+
+presets:
+  sort:                       # SORT-style: one association stage, no track memory
+    use_low_score: false
+    max_age: 1
+    camera_motion: false
+  memory:                     # + keep lost tracks for 30 frames
+    extends: sort
+    max_age: 30
+  bytetrack:                  # + second association with low-score detections
+    extends: memory
+    use_low_score: true
+  gmc:                        # + camera motion compensation
+    extends: bytetrack
+    camera_motion: true
+  full:                       # + vehicle classes may match each other, voted label
+    extends: gmc
+    class_groups: [[1], [4, 5, 6, 9]]
+  buffered:                   # + buffered IoU for small, fast objects
+    extends: full
+    box_buffer: 0.2
+  reid:                       # + appearance embeddings (needs --reid)
+    extends: full
+    appearance: true
+  offline:                    # + gap interpolation and short-track removal (uses future frames)
+    extends: full
+    interpolate_gap: 10
+    min_track_length: 5

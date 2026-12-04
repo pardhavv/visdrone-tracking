@@ -1,0 +1,15 @@
+reid:
+  mot_train: data/VisDrone2019-MOT-train
+  crop_dir: data/reid-crops
+  output_dir: outputs/reid
+  device: auto
+  seed: 42
+  pretrained: true          # ImageNet weights from torchvision
+  embedding: 256
+  frame_stride: 5           # neighbouring frames are near duplicates
+  holdout_sequences: 6      # whole sequences kept back for rank-1 validation
+  identities_per_batch: 16
+  crops_per_identity: 4
+  epochs: 30
+  lr: 0.00035
+  workers: 2

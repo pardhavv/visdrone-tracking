@@ -1,0 +1,12 @@
+/data/
+/outputs/
+__pycache__/
+*.pyc
+*.pt
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+*.zip
+Screenshot*.png
+*.zip
+Screenshot*.png

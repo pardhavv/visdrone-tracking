@@ -1,0 +1,12 @@
+torch>=2.3
+torchvision>=0.18
+numpy>=1.24
+scipy>=1.10
+opencv-python-headless>=4.8
+Pillow>=10.0
+pycocotools>=2.0.7
+PyYAML>=6.0
+tqdm>=4.65
+gdown>=5.0
+# Reference HOTA / CLEAR / Identity implementation (MIT), pinned.
+trackeval @ git+https://github.com/JonathonLuiten/TrackEval.git@12c8791b303e0a0b50f753af204249e622d0281a
