@@ -1,4 +1,4 @@
-# Multi-object tracking from drone video (VisDrone)
+# Aerial Object Detection & Multi-Object Tracking
 
 A tracking-by-detection pipeline for small, dense objects filmed from a moving drone:
 a fine-tuned **torchvision Faster R-CNN** detector and a **ByteTrack-style tracker with
